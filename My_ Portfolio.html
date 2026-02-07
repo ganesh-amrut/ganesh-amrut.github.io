@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganesh Amrut | Robotics & Automation | Electric Vehicle Design</title>
+    <meta name="description" content="Robotics and EV engineer with expertise in electric vehicle development, 3D scanning, CAD design, and embedded systems. Currently working on EV L5N category vehicle design.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #ffd700;
+            --dark-bg: #0a0e27;
+            --card-bg: #141829;
+            --text-primary: #e8eef7;
+            --text-secondary: #a0aac0;
+            --border: #1e2847;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0f1535 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .hero .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark-bg);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: linear-gradient(135deg, rgba(20, 24, 41, 0.8) 0%, rgba(15, 21, 53, 0.8) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: linear-gradient(135deg, rgba(15, 21, 53, 0.5) 0%, rgba(20, 24, 41, 0.5) 100%);
+        }
+
+        .experience-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item.current {
+            border-left-color: var(--accent);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .experience-company {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .experience-duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: var(--border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .experience-item.current .experience-duration {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .experience-description {
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .experience-highlights {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .highlight-tag {
+            background: var(--border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: linear-gradient(135deg, rgba(20, 24, 41, 0.8) 0%, rgba(15, 21, 53, 0.8) 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(255, 0, 110, 0.1) 100%);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .project-category {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            margin-top: auto;
+        }
+
+        .tech-tag {
+            background: var(--border);
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--secondary);
+        }
+
+        /* Skills Section */
+        #skills {
+            background: linear-gradient(135deg, rgba(15, 21, 53, 0.5) 0%, rgba(20, 24, 41, 0.5) 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .skill-item::before {
+            content: '▸';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05) 0%, rgba(255, 0, 110, 0.05) 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            background: var(--card-bg);
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">GA</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ganesh Amrut</h1>
+            <p class="tagline">🤖 Robotics & Automation |🔬 Research & Development |🧠 Artificial Intelligence |⚙️ Mechanical Design & CAD | ⚡ 3D Scanning & Digitization</p>
+            <p class="subtitle">
+                Designing intelligent electric vehicle systems with expertise in CAD, 3D scanning, reverse engineering.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Robotics Engineer | R&D Engineer </h3>
+                <p>
+                    B.Tech in Robotics & Automation (VTU, Dec 2024 | CGPA: 8.9) with hands-on experience in electric vehicle development, 3D scanning, and mechanical digitization.
+                </p>
+                <p>
+                    Currently contributing to next-generation EV design at <strong>EV Startup</strong>, where I'm building complete electric three-wheeler prototypes with focus on motor integration, BMS systems, and VCU development for L5N category vehicles.
+                </p>
+                <p>
+                    Recently completed advanced 3D scanning work for ADNOC (Abu Dhabi) using Zeiss GOM and Geomagic, generating precision digital twins and STL files for industrial digitalization.
+                </p>
+                <p>
+                    Strong foundation in CAD design, embedded systems, and control theory. Currently expanding expertise in Python, AI/ML, and autonomous systems to drive innovation in robotics.
+                </p>
+            </div>
+            <div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-label">Years Industry Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Major Companies</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8.9</div>
+                        <div class="stat-label">B.Tech CGPA</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Technical Skills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        
+        <div class="experience-item current">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">Research & Development Engineer (NPD)</div>
+                    <div class="experience-company">Tillid Motors Pvt. Ltd.</div>
+                </div>
+                <div class="experience-duration">Dec 2024 – Jan 2026 (1.2 Years)</div>
+            </div>
+            <div class="experience-description">
+                Leading the design and assembly of a complete electric three-wheeler prototype from concept to implementation. 
+                Focused on integrating motor control systems, Battery Management Systems (BMS), and Vehicle Control Units (VCU) 
+                for L5N category electric vehicles. Handling prototyping, testing, and homologation processes.
+            </div>
+            <div class="experience-highlights">
+                <span class="highlight-tag">EV Prototype Design</span>
+                <span class="highlight-tag">Motor Integration</span>
+                <span class="highlight-tag">BMS Systems</span>
+                <span class="highlight-tag">VCU Development</span>
+                <span class="highlight-tag">CAD Design</span>
+                <span class="highlight-tag">L5N Homologation</span>
+            </div>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">3D Scanning & CAD Engineer</div>
+                    <div class="experience-company">Reverse Minds LLP</div>
+                </div>
+                <div class="experience-duration">Jul 2024 – Dec 2024 (6 months)</div>
+            </div>
+            <div class="experience-description">
+                Executed precision 3D scanning operations for ADNOC at multiple sites in Dubai and Abu Dhabi using Zeiss GOM 
+                technology. Generated high-accuracy STL files for additive manufacturing and digital twin creation. Optimized 
+                scanning workflows and developed services for industrial digitalization.
+            </div>
+            <div class="experience-highlights">
+                <span class="highlight-tag">Zeiss GOM Scanning</span>
+                <span class="highlight-tag">Geomagic</span>
+                <span class="highlight-tag">Reverse Engineering</span>
+                <span class="highlight-tag">STL Processing</span>
+                <span class="highlight-tag">Additive Manufacturing</span>
+                <span class="highlight-tag">Quality Control</span>
+            </div>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">Academic Intern</div>
+                    <div class="experience-company">Aequs SEZ, Belagavi</div>
+                </div>
+                <div class="experience-duration">Aug – Sep 2023 (2 months)</div>
+            </div>
+            <div class="experience-description">
+                Observed and analyzed Flexible Manufacturing System (FMS) workflows including AGV (Automated Guided Vehicle) 
+                automation. Gained practical insights into manufacturing automation, Industry 4.0 concepts, and real-time production optimization.
+            </div>
+            <div class="experience-highlights">
+                <span class="highlight-tag">FMS Workflows</span>
+                <span class="highlight-tag">AGV Systems</span>
+                <span class="highlight-tag">Manufacturing Automation</span>
+                <span class="highlight-tag">Industry 4.0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">⚡</div>
+                    <div class="project-title">Electric Three-Wheeler Prototype</div>
+                    <div class="project-category">Current Work at Tillid Motors | EV Development</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Designing and assembling complete electric three-wheeler prototype with integrated motor, BMS, and VCU systems. 
+                        Managing full product development lifecycle including CAD design, prototyping, testing, and homologation for L5N category vehicles.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">SolidWorks CAD</span>
+                        <span class="tech-tag">Motor Integration</span>
+                        <span class="tech-tag">BMS Design</span>
+                        <span class="tech-tag">VCU Control</span>
+                        <span class="tech-tag">Prototyping</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link">🔄 Ongoing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🔬</div>
+                    <div class="project-title">ADNOC Industrial Digitalization</div>
+                    <div class="project-category">Reverse Minds LLP | 3D Scanning & Digital Twin</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Executed precision 3D scanning at ADNOC facilities in Dubai and Abu Dhabi. Generated high-accuracy STL data for 
+                        digital twin creation and 3D-printed part reproduction used in offshore crude oil infrastructure. Optimized scanning 
+                        workflows and processing pipelines.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Zeiss GOM</span>
+                        <span class="tech-tag">Geomagic</span>
+                        <span class="tech-tag">Reverse Engineering</span>
+                        <span class="tech-tag">STL Files</span>
+                        <span class="tech-tag">Digital Twin</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link">✅ Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🤖</div>
+                    <div class="project-title">Manufacturing Automation Study</div>
+                    <div class="project-category">Aequs SEZ | FMS & Automation</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Studied and documented Flexible Manufacturing System (FMS) workflows at Aequs Special Economic Zone. 
+                        Analyzed AGV automation, real-time production optimization, and Industry 4.0 implementation in 
+                        aerospace manufacturing.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">FMS Systems</span>
+                        <span class="tech-tag">AGV Automation</span>
+                        <span class="tech-tag">Manufacturing</span>
+                        <span class="tech-tag">Industry 4.0</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link">✅ Completed</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-category">
+                <div class="skill-category-title">🖥️ CAD & Design Tools</div>
+                <ul class="skill-list">
+                    <li class="skill-item">UG NX (Advanced)</li>
+                    <li class="skill-item">SolidWorks (Advanced)</li>
+                    <li class="skill-item">AutoCAD</li>
+                    <li class="skill-item">Geomagic Design X</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-category-title">📊 3D Scanning & Analysis</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Zeiss GOM (Professional)</li>
+                    <li class="skill-item">Geomagic (Professional)</li>
+                    <li class="skill-item">Polyworks</li>
+                    <li class="skill-item">STL Processing & Mesh Optimization</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-category-title">⚙️ Engineering & Simulation</div>
+                <ul class="skill-list">
+                    <li class="skill-item">ANSYS Mechanical (FEA)</li>
+                    <li class="skill-item">ADAMS (Mechanical Dynamics)</li>
+                    <li class="skill-item">LabVIEW</li>
+                    <li class="skill-item">Mechanical Design & Prototyping</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-category-title">🎯 Embedded & Control</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Keil uVision (Microcontroller)</li>
+                    <li class="skill-item">CODESYS (Industrial Control)</li>
+                    <li class="skill-item">Robotic Studio</li>
+                    <li class="skill-item">Motor Control & Integration</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-category-title">🔌 Electronics & Systems</div>
+                <ul class="skill-list">
+                    <li class="skill-item">EV Systems (Motor, BMS, VCU)</li>
+                    <li class="skill-item">Power Electronics</li>
+                    <li class="skill-item">Automotive Electronics</li>
+                    <li class="skill-item">Battery Management Systems</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <div class="skill-category-title">💻 Programming & Development</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Python (Current Learning)</li>
+                    <li class="skill-item">C/C++ (Basics)</li>
+                    <li class="skill-item">AI/ML (Learning)</li>
+                    <li class="skill-item">Computer Vision Fundamentals (Learning)</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-content">
+            <p class="contact-description">
+                Passionate about electric vehicle development, robotics innovation, and advanced manufacturing. 
+                Always interested in discussing new projects, opportunities, and technical challenges.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:ganeshamrut99@gmail.com" class="contact-link">
+                    📧 Email
+                </a>
+                <a href="https://github.com/ganesh-amrut" target="_blank" class="contact-link">
+                    💻 GitHub
+                </a>
+                <a href="https://linkedin.com/in/ganesh-amrut-05b528194" target="_blank" class="contact-link">
+                    🔗 LinkedIn
+                </a>
+                <a href="tel:+917019803207" class="contact-link">
+                    📱 Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ganesh Amrut | Robotics & EV Engineer | Building the Future of Mobility</p>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .experience-item, .skill-category').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
